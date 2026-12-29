@@ -1,0 +1,35 @@
+@font-face { font-family: Unbounded; src: url(fonts/unbounded-700.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: Plex; src: url(fonts/ibm-plex-sans-condensed-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+:root { color-scheme: dark; --fg: #eef2ff; --dim: #a9b2cc; --mark: #fff0c2; --glass: #090d1ce0; --line: #ffffff2e; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #04060d; color: var(--fg); font: 1rem/1.4 Plex, system-ui, sans-serif; }
+.stage { position: relative; height: 100svh; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; }
+canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; outline-offset: -3px; }
+canvas:active { cursor: grabbing; }
+.top, .bottom { position: relative; pointer-events: none; }
+.top { align-self: flex-start; max-width: 27rem; padding: 1.4rem 1.75rem .5rem; }
+h1 { font: 700 clamp(1.5rem, 3vw, 2.1rem)/1.05 Unbounded, system-ui, sans-serif; letter-spacing: -.02em; margin: 0; }
+.lead { margin: .55rem 0 0; text-shadow: 0 1px 6px #000; }
+.said { margin: .45rem 0 0; font-size: .94rem; color: var(--dim); text-shadow: 0 1px 6px #000; min-height: 2.8em; }
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.said.bad { color: #ffc9c0; background: #4a1410e0; padding: .5rem .7rem; border-radius: 8px; pointer-events: auto; white-space: pre-wrap; }
+.bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1.25rem; padding: .6rem 1.75rem .9rem; }
+.bottom form, .links { pointer-events: auto; display: flex; align-items: center; gap: .5rem; }
+.bottom label, .keys, #seed { color: var(--dim); font-size: .94rem; white-space: nowrap; }
+.keys { margin: 0; }
+input, button, .links a { font: inherit; font-size: .94rem; color: var(--fg); background: var(--glass); border: 1px solid var(--line); border-radius: 999px; padding: .32rem .85rem; min-height: 2.1rem; }
+input { width: 9.5rem; }
+button, .links a { cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; white-space: nowrap; }
+button:hover, .links a:hover { border-color: var(--mark); }
+:focus-visible { outline: 2px solid var(--mark); outline-offset: 2px; }
+@media (max-width: 1080px) { .keys { display: none; } }
+@media (max-width: 700px) {
+  .top { padding: .9rem .75rem .35rem; }
+  .lead { display: none; }
+  .said { min-height: 1.4em; max-height: 2.8em; overflow: hidden; }
+  .bottom { padding: .4rem .75rem .7rem; gap: .4rem; }
+  .bottom label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  #seed { display: none; }
+  .bottom form { flex: 1 1 auto; }
+  input { flex: 1 1 5rem; width: 5rem; min-width: 0; font-size: 16px; }
+}
