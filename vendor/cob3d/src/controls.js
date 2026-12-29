@@ -13,7 +13,7 @@ const RADIANS = Math.PI / 180, KINDS = ['orbit', 'fly', 'walk'];
  *  far from what it circles the camera may come. */
 export function createControls(engine, { kind = 'orbit', turn = 0.3, speed = 8, near = 1, far = 1000, eye = 1.7, floor = () => 0 } = {}) {
   const L = engine.L;
-  let mine = true, idle = Infinity, drift = L.CAMERA_DRIFT;
+  let mine = true, idle = Infinity;
 
   /** Where the camera wants to look, as a way of length 1. */
   function ahead() {
@@ -40,8 +40,9 @@ export function createControls(engine, { kind = 'orbit', turn = 0.3, speed = 8, 
     if (kind === 'orbit') {
       if (wheel || pinch !== 1) L.WANT_DISTANCE = Math.min(far, Math.max(near, L.WANT_DISTANCE * Math.exp(wheel * 0.001) / pinch));
       // It drifts until someone takes hold, and again when they have let it be for a while.
-      if (dragged || wheel || pinch !== 1 || (now.down && mine)) { if (idle >= 4) drift = L.CAMERA_DRIFT; idle = 0; L.CAMERA_DRIFT = 0; }
-      else if (idle < 4 && (idle += dt) >= 4) L.CAMERA_DRIFT = drift;
+      if (dragged || wheel || pinch !== 1 || (now.down && mine)) idle = 0;
+      else idle += dt;
+      L.CAMERA_HELD = idle < 4 ? 1 : 0;
       return;
     }
     const a = ahead(), flat = Math.hypot(a[0], a[2]) || 1, side = [-a[2] / flat, 0, a[0] / flat], way = kind === 'walk' ? [a[0] / flat, 0, a[2] / flat] : a;
