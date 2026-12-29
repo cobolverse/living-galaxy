@@ -1,0 +1,3 @@
+cob3d, from cobolverse/cob3d PR 8 at b3e4951eb3c69b1aed8ce577a9841cf2c2374849: src/, cobol/ and its vendor/cobgl/
+(cobgl PR 23 at e354fce). Update with, from this repository: rm -r vendor/cob3d/src vendor/cob3d/cobol vendor/cob3d/vendor
+&& cp -r ../cob3d/src ../cob3d/cobol vendor/cob3d/ && mkdir vendor/cob3d/vendor && cp -r ../cob3d/vendor/cobgl vendor/cob3d/vendor/

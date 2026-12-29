@@ -1,0 +1,10 @@
+{
+  "name": "living-galaxy",
+  "version": "0.1.0",
+  "description": "A galaxy you can fly through, in COBOL",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "repository": "github:cobolverse/living-galaxy",
+  "scripts": { "test": "node --test test/*.test.mjs" }
+}
