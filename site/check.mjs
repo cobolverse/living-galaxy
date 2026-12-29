@@ -44,9 +44,15 @@ async function visit(name, viewport, path, steps) {
     console.log(`ok ${name}`);
   } catch (e) {
     failed++; console.log(`not ok ${name}: ${e.stack}`); for (const p of problems) console.log(`  ${p}`);
-    await page.screenshot({ path: join(SHOTS, `${name.replace(/\W+/g, '-')}-failed.png`) }).catch(() => {});
+    await picture(page, `${name.replace(/\W+/g, '-')}-failed`).catch(() => {});
   }
   await page.close();
+}
+/** A screenshot. The loop rests meanwhile: a slow software GPU with frames still queued leaves Chrome no turn to take one. */
+async function picture(page, as) {
+  const on = await page.evaluate(() => { const s = window.galaxy, on = s?.loop?.running; if (on) { s.loop.stop(); window.cob3d.stage.read(); } return on; });
+  await page.screenshot({ path: join(SHOTS, `${as}.png`), timeout: wait });
+  if (on) await page.evaluate(() => window.galaxy.loop.start());
 }
 /** How bright the picture is, drawn and read in one task. */
 const look = page => page.evaluate(() => {
@@ -59,7 +65,7 @@ const look = page => page.evaluate(() => {
 
 for (const [name, viewport] of [['desktop', { width: 1280, height: 800 }], ['phone', { width: 390, height: 844 }]]) {
   await visit(`a visit on a ${name}`, viewport, '', async page => {
-    const until = (f, arg) => page.waitForFunction(f, arg, { timeout: wait }), shot = as => page.screenshot({ path: join(SHOTS, `${name}-${as}.png`) });
+    const until = (f, arg) => page.waitForFunction(f, arg, { timeout: wait }), shot = as => picture(page, `${name}-${as}`);
     const click = async at => { assert.ok(at, 'there is nothing there to click'); await page.mouse.move(...at); await page.mouse.down(); await page.mouse.up(); };
     // The middle of what the overlay says is `id`. Two places can have one (the small map and its button), so it is the lowest.
     const region = id => page.evaluate(id => {
