@@ -213,8 +213,10 @@
                COMPUTE WANT-PITCH = FUNCTION MAX(-85, FUNCTION MIN(85,
                                     WANT-PITCH))
            ELSE
-               COMPUTE WANT-YAW = WANT-YAW + CAMERA-DRIFT
-                                * SECONDS-STEP
+               IF NOT CAMERA-IS-HELD
+                   COMPUTE WANT-YAW = WANT-YAW + CAMERA-DRIFT
+                                    * SECONDS-STEP
+               END-IF
                IF WANT-PITCH > 80
                    MOVE 80 TO WANT-PITCH
                END-IF

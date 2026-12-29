@@ -43,6 +43,9 @@
              10 WANT-PITCH         COMP-2.
              10 WANT-DISTANCE      COMP-2.
              10 CAMERA-DRIFT       COMP-2.
+      * Someone has hold of the camera, so it doesn't drift.
+             10 CAMERA-HELD        PIC S9(4) COMP-5.
+                88 CAMERA-IS-HELD  VALUE 1.
              10 CAMERA-EASE        COMP-2.
              10 CAMERA-FOV         COMP-2.
              10 CAMERA-NEAR        COMP-2.
